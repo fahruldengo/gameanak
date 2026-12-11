@@ -17,7 +17,7 @@ Hasil:
 Ingin foto/suara lain? Isi tools/asset_overrides.json, contoh:
   { "sapi": { "photo_title": "Bali cattle", "sound_file": "File:Cow moo.ogg" } }
 """
-import argparse, json, os, re, shutil, subprocess, sys, tempfile, urllib.parse, urllib.request
+import argparse, email.utils, json, os, random, re, shutil, subprocess, sys, tempfile, time, urllib.error, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_JS = os.path.join(ROOT, "js", "data.js")
@@ -25,23 +25,81 @@ IMG_DIR = os.path.join(ROOT, "assets", "img", "animals")
 SND_DIR = os.path.join(ROOT, "assets", "audio", "animals")
 CREDITS = os.path.join(ROOT, "assets", "credits.js")
 OVERRIDES = os.path.join(ROOT, "tools", "asset_overrides.json")
-UA = "KidsLearningAdventure/1.0 (educational app; contact: admin@localhost)"
+UA = os.environ.get("KLA_USER_AGENT", "KidsLearningAdventure/1.1 (educational project)")
 WIKI = "https://en.wikipedia.org/w/api.php"
 COMMONS = "https://commons.wikimedia.org/w/api.php"
 FFMPEG = shutil.which("ffmpeg")
+
+# Wikimedia meminta klien mengirim permintaan secara wajar.
+# Jeda minimum antar-request; bisa diubah lewat KLA_REQUEST_DELAY.
+REQUEST_DELAY = max(1.0, float(os.environ.get("KLA_REQUEST_DELAY", "2.0")))
+MAX_RETRIES = 6
+_last_request_at = 0.0
+
+
+def _wait_before_request():
+    global _last_request_at
+    elapsed = time.monotonic() - _last_request_at
+    if elapsed < REQUEST_DELAY:
+        time.sleep(REQUEST_DELAY - elapsed)
+    _last_request_at = time.monotonic()
+
+
+def _retry_delay(headers, attempt):
+    retry_after = headers.get("Retry-After") if headers else None
+    if retry_after:
+        try:
+            return min(300.0, max(1.0, float(retry_after)))
+        except ValueError:
+            try:
+                dt = email.utils.parsedate_to_datetime(retry_after)
+                return min(300.0, max(1.0, dt.timestamp() - time.time()))
+            except Exception:
+                pass
+    # Backoff eksponensial + jitter, maksimum 5 menit.
+    return min(300.0, (5.0 * (2 ** attempt)) + random.uniform(0, 3))
+
+
+def open_with_retry(req, timeout):
+    for attempt in range(MAX_RETRIES + 1):
+        _wait_before_request()
+        try:
+            return urllib.request.urlopen(req, timeout=timeout)
+        except urllib.error.HTTPError as exc:
+            retryable = exc.code in (429, 500, 502, 503, 504)
+            if not retryable or attempt >= MAX_RETRIES:
+                raise
+            delay = _retry_delay(exc.headers, attempt)
+            print(f"  Server membatasi permintaan (HTTP {exc.code}); coba lagi dalam {delay:.0f} detik...")
+            exc.close()
+            time.sleep(delay)
+        except (urllib.error.URLError, TimeoutError) as exc:
+            if attempt >= MAX_RETRIES:
+                raise
+            delay = min(120.0, 5.0 * (2 ** attempt) + random.uniform(0, 2))
+            print(f"  Koneksi bermasalah ({exc}); coba lagi dalam {delay:.0f} detik...")
+            time.sleep(delay)
 
 
 def get_json(base, params):
     params = {**params, "format": "json", "formatversion": "2"}
     req = urllib.request.Request(base + "?" + urllib.parse.urlencode(params), headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=60) as r:
+    with open_with_retry(req, timeout=60) as r:
         return json.loads(r.read().decode())
 
 
 def download(url, path):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=120) as r, open(path, "wb") as f:
-        shutil.copyfileobj(r, f)
+    # Unduh ke file sementara agar unduhan gagal tidak meninggalkan file
+    # parsial yang keliru dianggap sudah selesai pada eksekusi berikutnya.
+    temp_path = path + ".part"
+    try:
+        with open_with_retry(req, timeout=120) as r, open(temp_path, "wb") as f:
+            shutil.copyfileobj(r, f)
+        os.replace(temp_path, path)
+    finally:
+        if os.path.exists(temp_path):
+            os.remove(temp_path)
 
 
 def strip_html(s):
@@ -121,15 +179,17 @@ def fetch_sound(a, ov, pick=None):
     out = os.path.join(SND_DIR, a["id"] + ".mp3")
     tmpdir = tempfile.mkdtemp()
     src = os.path.join(tmpdir, "src")
-    download(c["mp3"] or c["orig"], src)
-    if FFMPEG:
-        # potong maks 7 detik, fade-out lembut, normalisasi volume, mono
-        subprocess.run([FFMPEG, "-y", "-loglevel", "error", "-i", src, "-t", "7",
-                        "-af", "afade=t=out:st=6.4:d=0.6,loudnorm=I=-16:TP=-1.5", "-ac", "1",
-                        "-b:a", "128k", out], check=True)
-    else:
-        shutil.copy(src, out)
-    shutil.rmtree(tmpdir, ignore_errors=True)
+    try:
+        download(c["mp3"] or c["orig"], src)
+        if FFMPEG:
+            # potong maks 7 detik, fade-out lembut, normalisasi volume, mono
+            subprocess.run([FFMPEG, "-y", "-loglevel", "error", "-i", src, "-t", "7",
+                            "-af", "afade=t=out:st=6.4:d=0.6,loudnorm=I=-16:TP=-1.5", "-ac", "1",
+                            "-b:a", "128k", out], check=True)
+        else:
+            shutil.copy(src, out)
+    finally:
+        shutil.rmtree(tmpdir, ignore_errors=True)
     return file_meta(c["title"])
 
 
@@ -168,6 +228,9 @@ def main():
         return
 
     pick_id, pick_n = (a.pick.split("=") + [None])[:2] if a.pick else (None, None)
+    print(f"Jeda antar-request: {REQUEST_DELAY:.1f} detik; retry maksimal: {MAX_RETRIES}.")
+    ok_count = 0
+    fail_count = 0
     for aid, an in animals.items():
         if (a.only and aid != a.only) or (pick_id and aid != pick_id):
             continue
@@ -187,7 +250,8 @@ def main():
             except Exception as e:
                 print(f"✗ suara {an['name']}: {e}")
         save_credits(credits)
-    print("\nSelesai. Buka aplikasi dan dengarkan tiap hewan; ganti yang kurang pas dengan --list / --pick.")
+    print("\nSelesai. Aset yang sudah ada akan dilewati saat script dijalankan ulang.")
+    print("Buka aplikasi dan dengarkan tiap hewan; ganti yang kurang pas dengan --list / --pick.")
 
 
 if __name__ == "__main__":

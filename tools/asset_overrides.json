@@ -1,0 +1,15 @@
+
+{
+  "katak": {
+    "sound_query": "frog croaking"
+  },
+  "singa": {
+    "sound_query": "lion roaring"
+  },
+  "harimau": {
+    "sound_query": "tiger roaring"
+  },
+  "monyet": {
+    "sound_query": "monkey calls"
+  }
+}
