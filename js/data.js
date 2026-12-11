@@ -1,0 +1,683 @@
+// Sumber tunggal konten & teks VO. Dibaca juga oleh tools/generate_vo.py.
+// Format: objek di bawah adalah JSON murni (tanpa komentar). Edit teks di sini lalu jalankan ulang generate_vo.py.
+window.KLA_DATA = {
+  "animals": [
+    {
+      "id": "kucing",
+      "name": "Kucing",
+      "emoji": "🐱",
+      "color": "#FFB4A2",
+      "desc": "Kucing suka bermain dan tidur. Bulunya lembut dan kumisnya panjang.",
+      "photo": "assets/img/animals/kucing.jpg",
+      "sound": "assets/audio/animals/kucing.mp3",
+      "wiki": "Cat",
+      "soundQuery": "cat meow"
+    },
+    {
+      "id": "anjing",
+      "name": "Anjing",
+      "emoji": "🐶",
+      "color": "#F6C177",
+      "desc": "Anjing adalah hewan yang setia. Penciumannya sangat tajam.",
+      "photo": "assets/img/animals/anjing.jpg",
+      "sound": "assets/audio/animals/anjing.mp3",
+      "wiki": "Dog",
+      "soundQuery": "dog barking"
+    },
+    {
+      "id": "sapi",
+      "name": "Sapi",
+      "emoji": "🐮",
+      "color": "#A8E6CF",
+      "desc": "Sapi makan rumput dan memberi kita susu.",
+      "photo": "assets/img/animals/sapi.jpg",
+      "sound": "assets/audio/animals/sapi.mp3",
+      "wiki": "Cattle",
+      "soundQuery": "cow moo"
+    },
+    {
+      "id": "kambing",
+      "name": "Kambing",
+      "emoji": "🐐",
+      "color": "#FDE68A",
+      "desc": "Kambing pandai memanjat dan punya janggut di dagunya.",
+      "photo": "assets/img/animals/kambing.jpg",
+      "sound": "assets/audio/animals/kambing.mp3",
+      "wiki": "Goat",
+      "soundQuery": "goat bleat"
+    },
+    {
+      "id": "ayam",
+      "name": "Ayam",
+      "emoji": "🐔",
+      "color": "#FFD6A5",
+      "desc": "Ayam jantan berkokok di pagi hari untuk membangunkan kita.",
+      "photo": "assets/img/animals/ayam.jpg",
+      "sound": "assets/audio/animals/ayam.mp3",
+      "wiki": "Chicken",
+      "soundQuery": "rooster crowing"
+    },
+    {
+      "id": "bebek",
+      "name": "Bebek",
+      "emoji": "🦆",
+      "color": "#BDE0FE",
+      "desc": "Bebek pandai berenang. Kakinya berselaput seperti dayung.",
+      "photo": "assets/img/animals/bebek.jpg",
+      "sound": "assets/audio/animals/bebek.mp3",
+      "wiki": "Duck",
+      "soundQuery": "duck quack"
+    },
+    {
+      "id": "burung",
+      "name": "Burung",
+      "emoji": "🐦",
+      "color": "#CDB4DB",
+      "desc": "Burung punya sayap dan bulu. Banyak burung bisa terbang tinggi.",
+      "photo": "assets/img/animals/burung.jpg",
+      "sound": "assets/audio/animals/burung.mp3",
+      "wiki": "House sparrow",
+      "soundQuery": "Passer domesticus"
+    },
+    {
+      "id": "singa",
+      "name": "Singa",
+      "emoji": "🦁",
+      "color": "#FFC8A2",
+      "desc": "Singa disebut raja hutan. Singa jantan punya surai yang lebat.",
+      "photo": "assets/img/animals/singa.jpg",
+      "sound": "assets/audio/animals/singa.mp3",
+      "wiki": "Lion",
+      "soundQuery": "lion roar"
+    },
+    {
+      "id": "gajah",
+      "name": "Gajah",
+      "emoji": "🐘",
+      "color": "#C7CEEA",
+      "desc": "Gajah adalah hewan darat yang besar. Belalainya panjang sekali.",
+      "photo": "assets/img/animals/gajah.jpg",
+      "sound": "assets/audio/animals/gajah.mp3",
+      "wiki": "Asian elephant",
+      "soundQuery": "elephant trumpet"
+    },
+    {
+      "id": "monyet",
+      "name": "Monyet",
+      "emoji": "🐒",
+      "color": "#E2F0CB",
+      "desc": "Monyet suka memanjat pohon dan makan pisang.",
+      "photo": "assets/img/animals/monyet.jpg",
+      "sound": "assets/audio/animals/monyet.mp3",
+      "wiki": "Long-tailed macaque",
+      "soundQuery": "macaque"
+    },
+    {
+      "id": "kuda",
+      "name": "Kuda",
+      "emoji": "🐴",
+      "color": "#FFDAC1",
+      "desc": "Kuda bisa berlari sangat cepat. Rambut di lehernya disebut surai.",
+      "photo": "assets/img/animals/kuda.jpg",
+      "sound": "assets/audio/animals/kuda.mp3",
+      "wiki": "Horse",
+      "soundQuery": "horse neigh"
+    },
+    {
+      "id": "domba",
+      "name": "Domba",
+      "emoji": "🐑",
+      "color": "#F1F7FF",
+      "desc": "Bulu domba tebal dan lembut. Bulunya bisa dibuat menjadi benang wol.",
+      "photo": "assets/img/animals/domba.jpg",
+      "sound": "assets/audio/animals/domba.mp3",
+      "wiki": "Sheep",
+      "soundQuery": "sheep bleat"
+    },
+    {
+      "id": "harimau",
+      "name": "Harimau",
+      "emoji": "🐯",
+      "color": "#FFCF99",
+      "desc": "Harimau punya belang hitam di tubuhnya. Harimau Sumatra tinggal di Indonesia.",
+      "photo": "assets/img/animals/harimau.jpg",
+      "sound": "assets/audio/animals/harimau.mp3",
+      "wiki": "Tiger",
+      "soundQuery": "tiger growl"
+    },
+    {
+      "id": "katak",
+      "name": "Katak",
+      "emoji": "🐸",
+      "color": "#B5EAD7",
+      "desc": "Katak pandai melompat. Katak suka tinggal di dekat air.",
+      "photo": "assets/img/animals/katak.jpg",
+      "sound": "assets/audio/animals/katak.mp3",
+      "wiki": "American bullfrog",
+      "soundQuery": "bullfrog call"
+    },
+    {
+      "id": "burung-hantu",
+      "name": "Burung Hantu",
+      "emoji": "🦉",
+      "color": "#D7C4F0",
+      "desc": "Burung hantu bangun di malam hari. Matanya besar dan bulat.",
+      "photo": "assets/img/animals/burung-hantu.jpg",
+      "sound": "assets/audio/animals/burung-hantu.mp3",
+      "wiki": "Tawny owl",
+      "soundQuery": "Strix aluco"
+    }
+  ],
+  "letters": [
+    {
+      "id": "a",
+      "upper": "A",
+      "lower": "a",
+      "word": "Apel",
+      "emoji": "🍎",
+      "color": "#FFB4A2"
+    },
+    {
+      "id": "b",
+      "upper": "B",
+      "lower": "b",
+      "word": "Bola",
+      "emoji": "⚽",
+      "color": "#FDE68A"
+    },
+    {
+      "id": "c",
+      "upper": "C",
+      "lower": "c",
+      "word": "Cicak",
+      "emoji": "🦎",
+      "color": "#A8E6CF"
+    },
+    {
+      "id": "d",
+      "upper": "D",
+      "lower": "d",
+      "word": "Domba",
+      "emoji": "🐑",
+      "color": "#BDE0FE"
+    },
+    {
+      "id": "e",
+      "upper": "E",
+      "lower": "e",
+      "word": "Elang",
+      "emoji": "🦅",
+      "color": "#CDB4DB"
+    },
+    {
+      "id": "f",
+      "upper": "F",
+      "lower": "f",
+      "word": "Flamingo",
+      "emoji": "🦩",
+      "color": "#FFD6A5"
+    },
+    {
+      "id": "g",
+      "upper": "G",
+      "lower": "g",
+      "word": "Gajah",
+      "emoji": "🐘",
+      "color": "#B5EAD7"
+    },
+    {
+      "id": "h",
+      "upper": "H",
+      "lower": "h",
+      "word": "Harimau",
+      "emoji": "🐯",
+      "color": "#C7CEEA"
+    },
+    {
+      "id": "i",
+      "upper": "I",
+      "lower": "i",
+      "word": "Ikan",
+      "emoji": "🐟",
+      "color": "#FFDAC1"
+    },
+    {
+      "id": "j",
+      "upper": "J",
+      "lower": "j",
+      "word": "Jeruk",
+      "emoji": "🍊",
+      "color": "#E2F0CB"
+    },
+    {
+      "id": "k",
+      "upper": "K",
+      "lower": "k",
+      "word": "Kucing",
+      "emoji": "🐱",
+      "color": "#FFB4A2"
+    },
+    {
+      "id": "l",
+      "upper": "L",
+      "lower": "l",
+      "word": "Lebah",
+      "emoji": "🐝",
+      "color": "#FDE68A"
+    },
+    {
+      "id": "m",
+      "upper": "M",
+      "lower": "m",
+      "word": "Monyet",
+      "emoji": "🐒",
+      "color": "#A8E6CF"
+    },
+    {
+      "id": "n",
+      "upper": "N",
+      "lower": "n",
+      "word": "Nanas",
+      "emoji": "🍍",
+      "color": "#BDE0FE"
+    },
+    {
+      "id": "o",
+      "upper": "O",
+      "lower": "o",
+      "word": "Ombak",
+      "emoji": "🌊",
+      "color": "#CDB4DB"
+    },
+    {
+      "id": "p",
+      "upper": "P",
+      "lower": "p",
+      "word": "Pisang",
+      "emoji": "🍌",
+      "color": "#FFD6A5"
+    },
+    {
+      "id": "q",
+      "upper": "Q",
+      "lower": "q",
+      "word": "Quran",
+      "emoji": "📖",
+      "color": "#B5EAD7"
+    },
+    {
+      "id": "r",
+      "upper": "R",
+      "lower": "r",
+      "word": "Rumah",
+      "emoji": "🏠",
+      "color": "#C7CEEA"
+    },
+    {
+      "id": "s",
+      "upper": "S",
+      "lower": "s",
+      "word": "Sapi",
+      "emoji": "🐄",
+      "color": "#FFDAC1"
+    },
+    {
+      "id": "t",
+      "upper": "T",
+      "lower": "t",
+      "word": "Tomat",
+      "emoji": "🍅",
+      "color": "#E2F0CB"
+    },
+    {
+      "id": "u",
+      "upper": "U",
+      "lower": "u",
+      "word": "Ular",
+      "emoji": "🐍",
+      "color": "#FFB4A2"
+    },
+    {
+      "id": "v",
+      "upper": "V",
+      "lower": "v",
+      "word": "Vas Bunga",
+      "emoji": "🏺",
+      "color": "#FDE68A"
+    },
+    {
+      "id": "w",
+      "upper": "W",
+      "lower": "w",
+      "word": "Wortel",
+      "emoji": "🥕",
+      "color": "#A8E6CF"
+    },
+    {
+      "id": "x",
+      "upper": "X",
+      "lower": "x",
+      "word": "Xilofon",
+      "emoji": "🎶",
+      "color": "#BDE0FE"
+    },
+    {
+      "id": "y",
+      "upper": "Y",
+      "lower": "y",
+      "word": "Yoyo",
+      "emoji": "🪀",
+      "color": "#CDB4DB"
+    },
+    {
+      "id": "z",
+      "upper": "Z",
+      "lower": "z",
+      "word": "Zebra",
+      "emoji": "🦓",
+      "color": "#FFD6A5"
+    }
+  ],
+  "numbers": [
+    {
+      "n": 1,
+      "word": "satu",
+      "emoji": "🍎",
+      "object": "apel",
+      "unit": "buah",
+      "color": "#FFB4A2"
+    },
+    {
+      "n": 2,
+      "word": "dua",
+      "emoji": "🦋",
+      "object": "kupu-kupu",
+      "unit": "ekor",
+      "color": "#FDE68A"
+    },
+    {
+      "n": 3,
+      "word": "tiga",
+      "emoji": "⚽",
+      "object": "bola",
+      "unit": "buah",
+      "color": "#A8E6CF"
+    },
+    {
+      "n": 4,
+      "word": "empat",
+      "emoji": "⭐",
+      "object": "bintang",
+      "unit": "buah",
+      "color": "#BDE0FE"
+    },
+    {
+      "n": 5,
+      "word": "lima",
+      "emoji": "🐟",
+      "object": "ikan",
+      "unit": "ekor",
+      "color": "#CDB4DB"
+    },
+    {
+      "n": 6,
+      "word": "enam",
+      "emoji": "🌸",
+      "object": "bunga",
+      "unit": "tangkai",
+      "color": "#FFD6A5"
+    },
+    {
+      "n": 7,
+      "word": "tujuh",
+      "emoji": "🎈",
+      "object": "balon",
+      "unit": "buah",
+      "color": "#B5EAD7"
+    },
+    {
+      "n": 8,
+      "word": "delapan",
+      "emoji": "🧁",
+      "object": "kue",
+      "unit": "buah",
+      "color": "#C7CEEA"
+    },
+    {
+      "n": 9,
+      "word": "sembilan",
+      "emoji": "🍌",
+      "object": "pisang",
+      "unit": "buah",
+      "color": "#FFDAC1"
+    },
+    {
+      "n": 10,
+      "word": "sepuluh",
+      "emoji": "🚗",
+      "object": "mobil",
+      "unit": "buah",
+      "color": "#E2F0CB"
+    },
+    {
+      "n": 11,
+      "word": "sebelas",
+      "emoji": "🍊",
+      "object": "jeruk",
+      "unit": "buah",
+      "color": "#FFB4A2"
+    },
+    {
+      "n": 12,
+      "word": "dua belas",
+      "emoji": "🥚",
+      "object": "telur",
+      "unit": "butir",
+      "color": "#FDE68A"
+    },
+    {
+      "n": 13,
+      "word": "tiga belas",
+      "emoji": "🍩",
+      "object": "donat",
+      "unit": "buah",
+      "color": "#A8E6CF"
+    },
+    {
+      "n": 14,
+      "word": "empat belas",
+      "emoji": "🍓",
+      "object": "stroberi",
+      "unit": "buah",
+      "color": "#BDE0FE"
+    },
+    {
+      "n": 15,
+      "word": "lima belas",
+      "emoji": "🐥",
+      "object": "anak ayam",
+      "unit": "ekor",
+      "color": "#CDB4DB"
+    },
+    {
+      "n": 16,
+      "word": "enam belas",
+      "emoji": "❤️",
+      "object": "hati",
+      "unit": "buah",
+      "color": "#FFD6A5"
+    },
+    {
+      "n": 17,
+      "word": "tujuh belas",
+      "emoji": "🍃",
+      "object": "daun",
+      "unit": "helai",
+      "color": "#B5EAD7"
+    },
+    {
+      "n": 18,
+      "word": "delapan belas",
+      "emoji": "🦀",
+      "object": "kepiting",
+      "unit": "ekor",
+      "color": "#C7CEEA"
+    },
+    {
+      "n": 19,
+      "word": "sembilan belas",
+      "emoji": "🍉",
+      "object": "semangka",
+      "unit": "buah",
+      "color": "#FFDAC1"
+    },
+    {
+      "n": 20,
+      "word": "dua puluh",
+      "emoji": "🍬",
+      "object": "permen",
+      "unit": "butir",
+      "color": "#E2F0CB"
+    }
+  ],
+  "vo": {
+    "animal-name-kucing": "Kucing!",
+    "animal-story-kucing": "Halo teman-teman! Ini adalah seekor kucing. Kucing bersuara meong... meong... Kucing suka bermain dan tidur. Bulunya lembut dan kumisnya panjang. Ayo tirukan suara kucing!",
+    "animal-name-anjing": "Anjing!",
+    "animal-story-anjing": "Halo teman-teman! Ini adalah seekor anjing. Anjing bersuara guk... guk... Anjing adalah hewan yang setia. Penciumannya sangat tajam. Ayo tirukan suara anjing!",
+    "animal-name-sapi": "Sapi!",
+    "animal-story-sapi": "Halo teman-teman! Ini adalah seekor sapi. Sapi bersuara mooo... mooo... Sapi makan rumput dan memberi kita susu. Ayo tirukan suara sapi!",
+    "animal-name-kambing": "Kambing!",
+    "animal-story-kambing": "Halo teman-teman! Ini adalah seekor kambing. Kambing bersuara mbeee... mbeee... Kambing pandai memanjat dan punya janggut di dagunya. Ayo tirukan suara kambing!",
+    "animal-name-ayam": "Ayam!",
+    "animal-story-ayam": "Halo teman-teman! Ini adalah seekor ayam. Ayam bersuara kukuruyuk... kukuruyuk... Ayam jantan berkokok di pagi hari untuk membangunkan kita. Ayo tirukan suara ayam!",
+    "animal-name-bebek": "Bebek!",
+    "animal-story-bebek": "Halo teman-teman! Ini adalah seekor bebek. Bebek bersuara kwek... kwek... Bebek pandai berenang. Kakinya berselaput seperti dayung. Ayo tirukan suara bebek!",
+    "animal-name-burung": "Burung!",
+    "animal-story-burung": "Halo teman-teman! Ini adalah seekor burung. Burung bersuara cuit... cuit... Burung punya sayap dan bulu. Banyak burung bisa terbang tinggi. Ayo tirukan suara burung!",
+    "animal-name-singa": "Singa!",
+    "animal-story-singa": "Halo teman-teman! Ini adalah seekor singa. Singa bersuara auuum... auuum... Singa disebut raja hutan. Singa jantan punya surai yang lebat. Ayo tirukan suara singa!",
+    "animal-name-gajah": "Gajah!",
+    "animal-story-gajah": "Halo teman-teman! Ini adalah seekor gajah. Gajah bersuara nguuuung... nguuuung... Gajah adalah hewan darat yang besar. Belalainya panjang sekali. Ayo tirukan suara gajah!",
+    "animal-name-monyet": "Monyet!",
+    "animal-story-monyet": "Halo teman-teman! Ini adalah seekor monyet. Monyet bersuara uuu... aaa... uuu... aaa... Monyet suka memanjat pohon dan makan pisang. Ayo tirukan suara monyet!",
+    "animal-name-kuda": "Kuda!",
+    "animal-story-kuda": "Halo teman-teman! Ini adalah seekor kuda. Kuda bersuara hiiii... hiiii... Kuda bisa berlari sangat cepat. Rambut di lehernya disebut surai. Ayo tirukan suara kuda!",
+    "animal-name-domba": "Domba!",
+    "animal-story-domba": "Halo teman-teman! Ini adalah seekor domba. Domba bersuara mbeee... mbeee... Bulu domba tebal dan lembut. Bulunya bisa dibuat menjadi benang wol. Ayo tirukan suara domba!",
+    "animal-name-harimau": "Harimau!",
+    "animal-story-harimau": "Halo teman-teman! Ini adalah seekor harimau. Harimau bersuara grrr... auuum... Harimau punya belang hitam di tubuhnya. Harimau Sumatra tinggal di Indonesia. Ayo tirukan suara harimau!",
+    "animal-name-katak": "Katak!",
+    "animal-story-katak": "Halo teman-teman! Ini adalah seekor katak. Katak bersuara kwok... kwok... Katak pandai melompat. Katak suka tinggal di dekat air. Ayo tirukan suara katak!",
+    "animal-name-burung-hantu": "Burung Hantu!",
+    "animal-story-burung-hantu": "Halo teman-teman! Ini adalah seekor burung hantu. Burung Hantu bersuara hu... huuu... Burung hantu bangun di malam hari. Matanya besar dan bulat. Ayo tirukan suara burung hantu!",
+    "letter-a": "A.",
+    "letter-story-a": "Halo adik pintar! Ini adalah huruf A. A... A... A... A untuk Apel. Yuk, ikuti kakak mengucapkan huruf A!",
+    "letter-b": "Be.",
+    "letter-story-b": "Halo adik pintar! Ini adalah huruf Be. Be... Be... Be... Be untuk Bola. Yuk, ikuti kakak mengucapkan huruf Be!",
+    "letter-c": "Ce.",
+    "letter-story-c": "Halo adik pintar! Ini adalah huruf Ce. Ce... Ce... Ce... Ce untuk Cicak. Yuk, ikuti kakak mengucapkan huruf Ce!",
+    "letter-d": "De.",
+    "letter-story-d": "Halo adik pintar! Ini adalah huruf De. De... De... De... De untuk Domba. Yuk, ikuti kakak mengucapkan huruf De!",
+    "letter-e": "E.",
+    "letter-story-e": "Halo adik pintar! Ini adalah huruf E. E... E... E... E untuk Elang. Yuk, ikuti kakak mengucapkan huruf E!",
+    "letter-f": "Ef.",
+    "letter-story-f": "Halo adik pintar! Ini adalah huruf Ef. Ef... Ef... Ef... Ef untuk Flamingo. Yuk, ikuti kakak mengucapkan huruf Ef!",
+    "letter-g": "Ge.",
+    "letter-story-g": "Halo adik pintar! Ini adalah huruf Ge. Ge... Ge... Ge... Ge untuk Gajah. Yuk, ikuti kakak mengucapkan huruf Ge!",
+    "letter-h": "Ha.",
+    "letter-story-h": "Halo adik pintar! Ini adalah huruf Ha. Ha... Ha... Ha... Ha untuk Harimau. Yuk, ikuti kakak mengucapkan huruf Ha!",
+    "letter-i": "I.",
+    "letter-story-i": "Halo adik pintar! Ini adalah huruf I. I... I... I... I untuk Ikan. Yuk, ikuti kakak mengucapkan huruf I!",
+    "letter-j": "Je.",
+    "letter-story-j": "Halo adik pintar! Ini adalah huruf Je. Je... Je... Je... Je untuk Jeruk. Yuk, ikuti kakak mengucapkan huruf Je!",
+    "letter-k": "Ka.",
+    "letter-story-k": "Halo adik pintar! Ini adalah huruf Ka. Ka... Ka... Ka... Ka untuk Kucing. Yuk, ikuti kakak mengucapkan huruf Ka!",
+    "letter-l": "El.",
+    "letter-story-l": "Halo adik pintar! Ini adalah huruf El. El... El... El... El untuk Lebah. Yuk, ikuti kakak mengucapkan huruf El!",
+    "letter-m": "Em.",
+    "letter-story-m": "Halo adik pintar! Ini adalah huruf Em. Em... Em... Em... Em untuk Monyet. Yuk, ikuti kakak mengucapkan huruf Em!",
+    "letter-n": "En.",
+    "letter-story-n": "Halo adik pintar! Ini adalah huruf En. En... En... En... En untuk Nanas. Yuk, ikuti kakak mengucapkan huruf En!",
+    "letter-o": "O.",
+    "letter-story-o": "Halo adik pintar! Ini adalah huruf O. O... O... O... O untuk Ombak. Yuk, ikuti kakak mengucapkan huruf O!",
+    "letter-p": "Pe.",
+    "letter-story-p": "Halo adik pintar! Ini adalah huruf Pe. Pe... Pe... Pe... Pe untuk Pisang. Yuk, ikuti kakak mengucapkan huruf Pe!",
+    "letter-q": "Ki.",
+    "letter-story-q": "Halo adik pintar! Ini adalah huruf Ki. Ki... Ki... Ki... Ki untuk Quran. Yuk, ikuti kakak mengucapkan huruf Ki!",
+    "letter-r": "Er.",
+    "letter-story-r": "Halo adik pintar! Ini adalah huruf Er. Er... Er... Er... Er untuk Rumah. Yuk, ikuti kakak mengucapkan huruf Er!",
+    "letter-s": "Es.",
+    "letter-story-s": "Halo adik pintar! Ini adalah huruf Es. Es... Es... Es... Es untuk Sapi. Yuk, ikuti kakak mengucapkan huruf Es!",
+    "letter-t": "Te.",
+    "letter-story-t": "Halo adik pintar! Ini adalah huruf Te. Te... Te... Te... Te untuk Tomat. Yuk, ikuti kakak mengucapkan huruf Te!",
+    "letter-u": "U.",
+    "letter-story-u": "Halo adik pintar! Ini adalah huruf U. U... U... U... U untuk Ular. Yuk, ikuti kakak mengucapkan huruf U!",
+    "letter-v": "Fe.",
+    "letter-story-v": "Halo adik pintar! Ini adalah huruf Fe. Fe... Fe... Fe... Fe untuk Vas Bunga. Yuk, ikuti kakak mengucapkan huruf Fe!",
+    "letter-w": "We.",
+    "letter-story-w": "Halo adik pintar! Ini adalah huruf We. We... We... We... We untuk Wortel. Yuk, ikuti kakak mengucapkan huruf We!",
+    "letter-x": "Eks.",
+    "letter-story-x": "Halo adik pintar! Ini adalah huruf Eks. Eks... Eks... Eks... Eks untuk Xilofon. Yuk, ikuti kakak mengucapkan huruf Eks!",
+    "letter-y": "Ye.",
+    "letter-story-y": "Halo adik pintar! Ini adalah huruf Ye. Ye... Ye... Ye... Ye untuk Yoyo. Yuk, ikuti kakak mengucapkan huruf Ye!",
+    "letter-z": "Zet.",
+    "letter-story-z": "Halo adik pintar! Ini adalah huruf Zet. Zet... Zet... Zet... Zet untuk Zebra. Yuk, ikuti kakak mengucapkan huruf Zet!",
+    "number-1": "Satu!",
+    "number-intro-1": "Halo teman-teman! Hari ini kita belajar angka satu. Ini angka SATU. Ada satu buah apel. Ayo kita hitung bersama!",
+    "number-2": "Dua!",
+    "number-intro-2": "Halo teman-teman! Ini angka DUA. Ada dua ekor kupu-kupu. Ayo kita hitung bersama!",
+    "number-3": "Tiga!",
+    "number-intro-3": "Halo teman-teman! Ini angka TIGA. Ada tiga buah bola. Ayo kita hitung bersama!",
+    "number-4": "Empat!",
+    "number-intro-4": "Halo teman-teman! Ini angka EMPAT. Ada empat buah bintang. Ayo kita hitung bersama!",
+    "number-5": "Lima!",
+    "number-intro-5": "Halo teman-teman! Ini angka LIMA. Ada lima ekor ikan. Ayo kita hitung bersama!",
+    "number-6": "Enam!",
+    "number-intro-6": "Halo teman-teman! Ini angka ENAM. Ada enam tangkai bunga. Ayo kita hitung bersama!",
+    "number-7": "Tujuh!",
+    "number-intro-7": "Halo teman-teman! Ini angka TUJUH. Ada tujuh buah balon. Ayo kita hitung bersama!",
+    "number-8": "Delapan!",
+    "number-intro-8": "Halo teman-teman! Ini angka DELAPAN. Ada delapan buah kue. Ayo kita hitung bersama!",
+    "number-9": "Sembilan!",
+    "number-intro-9": "Halo teman-teman! Ini angka SEMBILAN. Ada sembilan buah pisang. Ayo kita hitung bersama!",
+    "number-10": "Sepuluh!",
+    "number-intro-10": "Halo teman-teman! Ini angka SEPULUH. Ada sepuluh buah mobil. Ayo kita hitung bersama!",
+    "number-11": "Sebelas!",
+    "number-intro-11": "Halo teman-teman! Ini angka SEBELAS. Ada sebelas buah jeruk. Ayo kita hitung bersama!",
+    "number-12": "Dua belas!",
+    "number-intro-12": "Halo teman-teman! Ini angka DUA BELAS. Ada dua belas butir telur. Ayo kita hitung bersama!",
+    "number-13": "Tiga belas!",
+    "number-intro-13": "Halo teman-teman! Ini angka TIGA BELAS. Ada tiga belas buah donat. Ayo kita hitung bersama!",
+    "number-14": "Empat belas!",
+    "number-intro-14": "Halo teman-teman! Ini angka EMPAT BELAS. Ada empat belas buah stroberi. Ayo kita hitung bersama!",
+    "number-15": "Lima belas!",
+    "number-intro-15": "Halo teman-teman! Ini angka LIMA BELAS. Ada lima belas ekor anak ayam. Ayo kita hitung bersama!",
+    "number-16": "Enam belas!",
+    "number-intro-16": "Halo teman-teman! Ini angka ENAM BELAS. Ada enam belas buah hati. Ayo kita hitung bersama!",
+    "number-17": "Tujuh belas!",
+    "number-intro-17": "Halo teman-teman! Ini angka TUJUH BELAS. Ada tujuh belas helai daun. Ayo kita hitung bersama!",
+    "number-18": "Delapan belas!",
+    "number-intro-18": "Halo teman-teman! Ini angka DELAPAN BELAS. Ada delapan belas ekor kepiting. Ayo kita hitung bersama!",
+    "number-19": "Sembilan belas!",
+    "number-intro-19": "Halo teman-teman! Ini angka SEMBILAN BELAS. Ada sembilan belas buah semangka. Ayo kita hitung bersama!",
+    "number-20": "Dua puluh!",
+    "number-intro-20": "Halo teman-teman! Ini angka DUA PULUH. Ada dua puluh butir permen. Ayo kita hitung bersama!",
+    "ui-welcome": "Halo teman-teman! Selamat datang di Kids Learning Adventure. Mau belajar apa hari ini?",
+    "ui-animals": "Yuk, kenali suara hewan! Pilih hewan yang kamu suka.",
+    "ui-letters": "Ayo belajar huruf A sampai Z! Pilih satu huruf.",
+    "ui-numbers": "Mari berhitung dari satu sampai dua puluh! Pilih satu angka.",
+    "ui-games": "Ayo bermain sambil belajar! Pilih permainannya.",
+    "ui-quiz": "Waktunya Kuis Pintar! Jawab sepuluh pertanyaan, ya. Ayo mulai!",
+    "game-sound": "Dengarkan suaranya baik-baik. Hewan apa ini? Ayo pilih gambarnya!",
+    "game-letter": "Lihat gambarnya. Huruf apa yang ada di depan namanya? Ayo pilih hurufnya!",
+    "game-count": "Ayo hitung bendanya. Ada berapa jumlahnya?",
+    "praise-1": "Wah, pintar sekali!",
+    "praise-2": "Hebat! Jawabanmu benar!",
+    "praise-3": "Kamu luar biasa!",
+    "praise-4": "Bagus sekali! Terus semangat, ya!",
+    "count-done": "Wah, hebat sekali!",
+    "retry-1": "Yuk, coba sekali lagi!",
+    "finish": "Hore! Permainan selesai. Kamu hebat sekali!"
+  }
+};
